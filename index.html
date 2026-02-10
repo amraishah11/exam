@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Good Luck 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffe9f3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* FLOATING CARD */
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.inner {
+  width: 260px;
+  height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.card.flipped .inner {
+  transform: rotateY(180deg) scale(1.05);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  font-weight: bold;
+  box-shadow: 0 20px 35px rgba(0,0,0,0.18);
+}
+
+.front {
+  background: #ffe0ec;
+  color: #ff4d88;
+  font-size: 20px;
+}
+
+.back {
+  background: #ffffff;
+  color: #ff2f75;
+  transform: rotateY(180deg);
+  font-size: 18px;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-box {
+  background: white;
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.popup-box h2 {
+  color: #ff4d88;
+}
+
+/* BUTTON */
+button {
+  margin-top: 15px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* SPARKLES */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  animation: sparkle 0.8s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0) translate(0,0); opacity: 1; }
+  100% { transform: scale(1.5) translate(var(--x), var(--y)); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="inner">
+    <div class="front">
+      Tekan sini 💖
+    </div>
+    <div class="back">
+      Good luck exam,<br>
+      Allah yuftah alaikum.Chaiyok 💪<br>
+
+    </div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>💥 YOU GOT THIS 💥</h2>
+    <p>patahkan kaki anda, jangan mengalahhhhh 🌸</p>
+    <button onclick="closePopup()">OK ✨</button>
+  </div>
+</div>
+
+<!-- SOUND -->
+<audio id="sound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3">
+</audio>
+
+<script>
+const card = document.getElementById('card');
+const popup = document.getElementById('popup');
+const sound = document.getElementById('sound');
+
+card.addEventListener('click', (e) => {
+  card.classList.toggle('flipped');
+
+  sound.currentTime = 0;
+  sound.play();
+
+  popup.style.display = 'flex';
+
+  confettiBoom();
+  sparkleBurst(e);
+});
+
+function closePopup() {
+  popup.style.display = 'none';
+}
+
+function confettiBoom() {
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement('div');
+    c.classList.add('confetti');
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration = (Math.random()*2 + 2) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+function sparkleBurst(e) {
+  for (let i = 0; i < 15; i++) {
+    const s = document.createElement('div');
+    s.classList.add('sparkle');
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.setProperty('--x', (Math.random()*100 - 50) + 'px');
+    s.style.setProperty('--y', (Math.random()*100 - 50) + 'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+}
+</script>
+
+</body>
+</html>
